@@ -1,0 +1,10 @@
+defaultProject: "gcp_project"
+defaultDataset: "bigquery_dataset"
+defaultAssertionDataset: dataform_assertions
+dataformCoreVersion: 3.0.26
+defaultLocation: "US" # Modificar si tu región es otra (ej. southamerica-west1, us-central1)
+vars:
+  # se sobreescribe desde Composer si se requiere reejecutar una fecha específica
+  execution_date: "CURRENT_DATE('America/Mexico_City')"
+    # UUIDs simulados para identificación de ejecución
+  id_ejecucion: "GENERATE_UUID()"

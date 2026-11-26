@@ -1,0 +1,42 @@
+config {
+  type: "incremental",
+  name: "TABLE_NAME",
+  // Se añade la descripción de la tabla.
+    description: "brief description.",
+    // Se añaden los tags para categorizar la tabla.
+    tags: ["clasificación","datos_identificación"
+             ,"dominio","logistica"
+             ,"creador","username"
+             ,"sis_fuente","source_system"
+             ,"periodicidad","hourly"
+             ,"historia","since_date"],
+    // Se añade el bloque 'columns' para documentar los campos
+    columns: {
+		COLUMN1:"COLUMN1 description",
+		COLUMN2:"COLUMN2 description",
+		COLUMN3:"COLUMN3 description"
+		}
+	,        
+	uniqueKey: ["COLUMN1_KEY","COLUMN2_KEY"],
+	bigquery: {
+		partitionBy: {
+		field: "PARTITON_KEY",
+		data_type: "DATE",
+		granularity: "MONTH" 
+		},
+		clusterBy: ["COLUMN2_CLUSTER", "COLUMN2_CLUSTER"]
+	},
+	dependencies: [
+		"REF_DEPENDENCY1", 
+		"REF_DEPENDENCY2",
+		"REF_DEPENDENCY3"
+	]
+}
+-- La clave única para el upsert (MERGE) es la combinación de las llaves de línea
+-- El contenido completo de la tabla incremental se define en la siguiente sentencia SELECT.
+-- La lógica DELETE + INSERT de tu script original es manejada por Dataform (MERGE) 
+-- utilizando la tabla FAC_GESTOR_BITACORA_DFT como destino y este SELECT como fuente.
+-- Se asume que también existen:
+-- REF_DEPENDENCY1, REF_DEPENDENCY2, REF_DEPENDENCY3
+SELECT CURRENT_DATE()
+FROM ${ref("REF_DEPENDENCY1")}

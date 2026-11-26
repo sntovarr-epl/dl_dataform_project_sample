@@ -1,0 +1,15 @@
+config {
+  type: "view",
+  schema: "bigquery_dataset",
+  name: "VIEW_NAME",
+  description: "brief description",
+  tags: ["project_name", "key_tag1","key_tag2"],
+  columns: {
+    COLUMN1:"COLUMN1 description",
+	COLUMN2:"COLUMN2 description",
+	COLUMN3:"COLUMN3 description"
+  }
+}
+-- View query script
+SELECT CURRENT_DATE()
+FROM ${ref("REF_TABLENAME")}
